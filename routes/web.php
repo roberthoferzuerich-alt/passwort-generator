@@ -21,6 +21,17 @@ Route::middleware([EnsureLocalNetwork::class])->group(function () {
             'allow_unsafe_links' => false,
         ]);
 
+        // Automatische GitHub-kompatible Anker-IDs für <h2> und <h3> erzeugen
+        $html = preg_replace_callback('/<(h[23])>(.*?)<\/\1>/is', function (array $m): string {
+            $tag = $m[1];
+            $inner = $m[2];
+            $plain = html_entity_decode(strip_tags($inner), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $slug = mb_strtolower(trim($plain), 'UTF-8');
+            $slug = preg_replace('/[^\p{L}\p{N} -]/u', '', $slug) ?? '';
+            $slug = str_replace(' ', '-', $slug);
+            return "<{$tag} id=\"{$slug}\">{$inner}</{$tag}>";
+        }, $html) ?? $html;
+
         return view('guide', [
             'rawMarkdown' => $raw,
             'renderedHtml' => $html,

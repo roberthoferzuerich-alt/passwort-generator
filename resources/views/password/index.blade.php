@@ -375,6 +375,7 @@
                 <a href="{{ route('password.index') }}" style="text-decoration:none;padding:9px 14px;border-radius:12px;font-size:15px;font-weight:700;color:#fff;background:var(--primary);">🎲 Passwort-Helfer</a>
             </div>
             <div style="font-size:13.5px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:12px;">
+                <a href="{{ route('guide') }}" style="color:var(--muted);text-decoration:none;">📖 Anleitung</a>
                 <a href="{{ route('about') }}" style="color:var(--muted);text-decoration:none;">ℹ️ Über mich</a>
                 @auth
                     <span>👤 {{ auth()->user()->name }}</span>

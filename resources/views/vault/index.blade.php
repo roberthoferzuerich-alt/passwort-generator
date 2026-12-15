@@ -471,6 +471,10 @@
                             <span>🔑</span>
                             <span>Anmelde-Passwort ändern</span>
                         </button>
+                        <a href="{{ route('guide') }}" class="menu-item" onclick="closeVaultMenu()">
+                            <span>📖</span>
+                            <span>Benutzeranleitung</span>
+                        </a>
                         <a href="{{ route('about') }}" class="menu-item" onclick="closeVaultMenu()">
                             <span>ℹ️</span>
                             <span>Über mich &amp; Info</span>

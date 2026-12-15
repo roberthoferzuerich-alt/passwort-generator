@@ -5,11 +5,37 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Controllers\VaultController;
 use App\Http\Middleware\EnsureLocalNetwork;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
 
 Route::middleware([EnsureLocalNetwork::class])->group(function () {
     // Passwort-Generator (im Heimnetz immer direkt erreichbar)
     Route::get('/', [PasswordController::class, 'index'])->name('password.index');
     Route::view('/about', 'about_me')->name('about');
+
+    // Benutzeranleitung (formatiert + Raw Markdown)
+    Route::get('/anleitung', function () {
+        $path = base_path('BENUTZERANLEITUNG.md');
+        $raw = file_exists($path) ? (string) file_get_contents($path) : '# Benutzeranleitung nicht gefunden';
+        $html = Str::markdown($raw, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]);
+
+        return view('guide', [
+            'rawMarkdown' => $raw,
+            'renderedHtml' => $html,
+        ]);
+    })->name('guide');
+
+    Route::get('/anleitung/raw', function () {
+        $path = base_path('BENUTZERANLEITUNG.md');
+        $raw = file_exists($path) ? (string) file_get_contents($path) : '# Benutzeranleitung nicht gefunden';
+
+        return response($raw, 200, [
+            'Content-Type' => 'text/markdown; charset=utf-8',
+            'Content-Disposition' => 'inline; filename="BENUTZERANLEITUNG.md"',
+        ]);
+    })->name('guide.raw');
 
     // Login / Logout für den Passwort-Tresor
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
